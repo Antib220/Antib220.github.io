@@ -8,6 +8,9 @@ const lodgings = [
   { id: 7, name: 'Rónaság Loft', city: 'Kecskemét', beds: 3, price: 12500, img: 'https://picsum.photos/seed/loft/600/400', desc: 'Tágas loft, ipari hangulat.' },
   { id: 8, name: 'Barokk Home', city: 'Győr', beds: 4, price: 16000, img: 'https://picsum.photos/seed/barokk/600/400', desc: 'Barokk belváros közepén.' },
   { id: 9, name: 'Hegyi Light', city: 'Miskolc', beds: 3, price: 13500, img: 'https://picsum.photos/seed/hegy/600/400', desc: 'Lágy hegyi levegő, modern enteriőr.' },
+  { id: 10, name: 'Várpanoráma', city: 'Eger', beds: 4, price: 15500, img: 'https://picsum.photos/seed/eger/600/400', desc: 'Várközeli apartman panorámával.' },
+  { id: 11, name: 'Sopron Pines', city: 'Sopron', beds: 5, price: 16500, img: 'https://picsum.photos/seed/sopron/600/400', desc: 'Fenyves melletti villa, nagy terasszal.' },
+  { id: 12, name: 'Debrecen Park', city: 'Debrecen', beds: 4, price: 15000, img: 'https://picsum.photos/seed/debrecen/600/400', desc: 'Parkszéli lakás, villamosközelben.' },
 ];
 
 const sights = [
@@ -20,6 +23,9 @@ const sights = [
   { id: 'cifra', name: 'Cifrapalota', city: 'Kecskemét', img: 'https://picsum.photos/seed/cifra/500/320', desc: 'Szecessziós remekmű, díszes homlokzattal.' },
   { id: 'gyor', name: 'Püspökvár', city: 'Győr', img: 'https://picsum.photos/seed/gyor/500/320', desc: 'Történelmi erőd és múzeum a Duna partján.' },
   { id: 'lilla', name: 'Lillafüredi vízesés', city: 'Miskolc', img: 'https://picsum.photos/seed/lilla/500/320', desc: 'Mesés vízesés és függőkert.' },
+  { id: 'eger', name: 'Egri Vár', city: 'Eger', img: 'https://picsum.photos/seed/egervar/500/320', desc: 'Történelmi várkomplexum, panorámás bástyákkal.' },
+  { id: 'ferto', name: 'Fertő-tó', city: 'Sopron', img: 'https://picsum.photos/seed/ferto/500/320', desc: 'Természetvédelmi terület, kilátókkal és madárvilággal.' },
+  { id: 'nagyerdo', name: 'Nagyerdő', city: 'Debrecen', img: 'https://picsum.photos/seed/nagyerdo/500/320', desc: 'Pihenőpark, sétányokkal és attrakciókkal.' },
 ];
 
 const grid = document.getElementById('lodging-grid');
