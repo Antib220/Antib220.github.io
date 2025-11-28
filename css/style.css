@@ -1,0 +1,110 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --accent: #38bdf8;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --radius: 14px;
+  --shadow: 0 18px 40px rgba(0,0,0,0.25);
+  --hero-img-opacity: 0.5; /* állítsd, ha más áttetszőséget szeretnél */
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin:0; background: var(--bg); color: var(--text); line-height:1.6; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display:block; border-radius: 12px; }
+.hidden { display: none; }
+
+.top-nav {
+  position: fixed; top:0; left:0; right:0;
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 14px 6vw; z-index: 10; backdrop-filter: blur(12px);
+}
+.top-nav .brand { font-weight:700; letter-spacing:0.5px; }
+.top-nav .brand span { color: var(--accent); }
+.nav-links { display:flex; gap:18px; flex-wrap: wrap; }
+.nav-links a { padding:8px 12px; border-radius: 10px; transition: background 0.2s; }
+.nav-links a:hover { background: rgba(255,255,255,0.08); }
+
+.hero {
+  position: relative; min-height: 80vh; display:flex; align-items:center;
+  padding: 0 6vw; overflow:hidden;
+}
+.hero-content { max-width: 520px; z-index: 1; padding-top: 70px; }
+.hero-content h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 12px; }
+.hero-content p { color: var(--muted); margin-bottom: 20px; }
+.hero-bg {
+  position:absolute; inset:0;
+  background: url('../images/hero-placeholder.jpg') center/cover no-repeat;
+  opacity: var(--hero-img-opacity);
+}
+main { padding-top: 30px; }
+.section { padding: 70px 6vw; }
+.section-head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+.section-head h2 { margin:0; }
+.section-head p { color: var(--muted); margin:0; }
+
+.card-grid {
+  margin-top: 24px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 14px; box-shadow: var(--shadow);
+  display:flex; flex-direction:column; gap:12px;
+  transition: transform 0.15s;
+}
+.card:hover { transform: translateY(-4px); cursor: pointer; }
+.card h3 { margin:0; }
+.card .meta { color: var(--muted); font-size: 14px; }
+
+.details .detail-body {
+  display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items:start;
+}
+.detail-info { display:flex; flex-direction:column; gap:10px; }
+.price-box {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius); padding:14px; display:flex; flex-direction:column; gap:10px;
+}
+.price-box input { width: 120px; padding:8px; border-radius: 8px; border:1px solid rgba(255,255,255,0.1); background: transparent; color: var(--text); }
+.price-box label { font-size: 14px; color: var(--muted); }
+.muted { color: var(--muted); margin:0; }
+.total { font-weight:700; margin:0; }
+
+.form-grid {
+  display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.field { display:flex; flex-direction:column; gap:6px; }
+.field input, .field select, .field textarea {
+  padding:10px; border-radius: 10px; border:1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.02); color: var(--text);
+}
+.checkbox { flex-direction: row; align-items: center; gap:10px; }
+.form-note { color: var(--muted); margin:8px 0 0; }
+.form-msg { margin-top: 10px; font-weight:600; }
+
+.booking-list { list-style:none; padding:0; margin: 20px 0 0; display:grid; gap:12px; }
+.booking-list li { background: var(--card); padding:12px; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+.btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; border:none; border-radius: 12px; padding:12px 16px;
+  cursor:pointer; font-weight:600; transition: transform 0.1s, background 0.2s;
+}
+.btn.primary { background: var(--accent); color:#0b1021; }
+.btn.ghost { background: rgba(255,255,255,0.06); color: var(--text); }
+.btn:hover { transform: translateY(-2px); }
+
+.sight-detail {
+  margin-top: 18px; padding:14px; background: rgba(255,255,255,0.05);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+
+footer.footer { padding: 30px 6vw; color: var(--muted); text-align:center; }
+@media (max-width: 640px) {
+  .top-nav { padding: 12px 4vw; }
+  .hero { min-height: 70vh; padding-top: 70px; }
+}
