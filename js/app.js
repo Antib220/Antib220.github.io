@@ -1,3 +1,5 @@
+// Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
+
 const lodgings = [
   { id: 1, name: 'Duna Residence', city: 'Budapest', beds: 4, price: 18000, img: 'https://picsum.photos/seed/duna/600/400', desc: 'Belvárosi apartman, kilátással a Dunára.' },
   { id: 2, name: 'Fjord Lodge', city: 'Tihany', beds: 3, price: 15000, img: 'https://picsum.photos/seed/fjord/600/400', desc: 'Balatoni panoráma, saját stéggel.' },
@@ -28,6 +30,7 @@ const sights = [
   { id: 'nagyerdo', name: 'Nagyerdő', city: 'Debrecen', img: 'https://picsum.photos/seed/nagyerdo/500/320', desc: 'Debrecen zöld tüdeje, parkerdő sétányokkal, állatkerttel és stranddal. A modern szabadtéri színpad és a Békás-tó környéke kedvelt pihenőhely.' },
 ];
 
+// DOM elemek
 const grid = document.getElementById('lodging-grid');
 const detailSection = document.getElementById('reszletek');
 const detailTitle = document.getElementById('detail-title');
@@ -40,6 +43,31 @@ const osszeg = document.getElementById('osszeg');
 const napok = document.getElementById('napok');
 const vendegek = document.getElementById('vendegek');
 const closeDetail = document.getElementById('close-detail');
+const detailBookBtn = document.getElementById('detail-book-btn');
+const celSelect = document.getElementById('cel');
+
+const sightGrid = document.getElementById('sights-grid');
+const sightDetail = document.getElementById('sight-detail');
+const sightTitle = document.getElementById('sight-title');
+const sightDesc = document.getElementById('sight-desc');
+const sightImg = document.getElementById('sight-img');
+const sightCity = document.getElementById('sight-city');
+const closeSight = document.getElementById('close-sight');
+
+const form = document.getElementById('booking-form');
+const formMsg = document.getElementById('form-msg');
+const bookingList = document.getElementById('booking-list');
+
+// Hamburger menü
+const menuToggles = document.querySelectorAll('.menu-toggle');
+menuToggles.forEach(btn => {
+  const navLinks = btn.nextElementSibling;
+  btn.addEventListener('click', () => {
+    if (navLinks && navLinks.classList.contains('nav-links')) {
+      navLinks.classList.toggle('open');
+    }
+  });
+});
 
 let activeLodging = lodgings[0];
 
@@ -73,6 +101,9 @@ function showDetail(l) {
   detailCapacity.textContent = `Férőhely: ${l.beds}`;
   detailDesc.textContent = l.desc;
   alapar.textContent = l.price.toLocaleString();
+  if (detailBookBtn) {
+    detailBookBtn.href = `foglalas.html?cel=${l.id}`;
+  }
   calcTotal();
   detailSection.classList.remove('hidden');
   detailSection.scrollIntoView({ behavior: 'smooth' });
@@ -89,23 +120,6 @@ function calcTotal() {
 if (napok) napok.addEventListener('input', calcTotal);
 if (vendegek) vendegek.addEventListener('input', calcTotal);
 if (closeDetail && detailSection) closeDetail.addEventListener('click', () => detailSection.classList.add('hidden'));
-
-const sightGrid = document.getElementById('sights-grid');
-const sightDetail = document.getElementById('sight-detail');
-const sightTitle = document.getElementById('sight-title');
-const sightDesc = document.getElementById('sight-desc');
-const sightImg = document.getElementById('sight-img');
-const sightCity = document.getElementById('sight-city');
-const closeSight = document.getElementById('close-sight');
-const menuToggles = document.querySelectorAll('.menu-toggle');
-menuToggles.forEach(btn => {
-  const navLinks = btn.nextElementSibling;
-  btn.addEventListener('click', () => {
-    if (navLinks && navLinks.classList.contains('nav-links')) {
-      navLinks.classList.toggle('open');
-    }
-  });
-});
 
 function renderSights() {
   if (!sightGrid) return;
@@ -137,15 +151,32 @@ function showSight(s) {
 
 if (closeSight && sightDetail) closeSight.addEventListener('click', () => sightDetail.classList.add('hidden'));
 
-const form = document.getElementById('booking-form');
-const formMsg = document.getElementById('form-msg');
-const bookingList = document.getElementById('booking-list');
+function populateDestinationSelect() {
+  if (!celSelect) return;
+  lodgings.forEach(l => {
+    const opt = document.createElement('option');
+    opt.value = String(l.id);
+    opt.textContent = `${l.name} – ${l.city}`;
+    celSelect.appendChild(opt);
+  });
+  const params = new URLSearchParams(window.location.search);
+  const preselectId = params.get('cel');
+  if (preselectId) {
+    celSelect.value = preselectId;
+  }
+}
 
 if (form) {
+  populateDestinationSelect();
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     formMsg.textContent = '';
+    const selectedId = form.cel.value;
+    const selectedLodging = lodgings.find(l => String(l.id) === selectedId);
+    const selectedName = selectedLodging ? `${selectedLodging.name} (${selectedLodging.city})` : '';
     const data = {
+      celId: selectedId,
+      celName: selectedName,
       nev: form.nev.value.trim(),
       email: form.email.value.trim(),
       erkezes: form.erkezes.value,
@@ -157,6 +188,7 @@ if (form) {
     };
 
     const errors = [];
+    if (!data.celId) errors.push('Válassz úti célt / szállást.');
     if (!data.nev) errors.push('Név kötelező.');
     if (!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) errors.push('Valós email kell.');
     if (!data.erkezes) errors.push('Érkezés dátuma kötelező.');
@@ -174,7 +206,7 @@ if (form) {
     const booking = {
       ...data,
       id: Date.now(),
-      summary: `${data.nev} · ${data.vendegek} fő · ${data.ejszakak} éj · érk.: ${data.erkezes}`
+      summary: `${data.nev} · ${data.vendegek} fő · ${data.ejszakak} éj · érk.: ${data.erkezes} · cél: ${data.celName}`
     };
     saveBooking(booking);
     form.reset();
@@ -205,7 +237,6 @@ function renderBookings() {
   });
 }
 
-// Betöltés részletek oldalra query param alapján
 function loadLodgingDetailFromQuery() {
   if (!detailSection) return;
   const params = new URLSearchParams(window.location.search);
@@ -222,7 +253,6 @@ function loadSightDetailFromQuery() {
   showSight(item);
 }
 
-// Init per oldal
 renderLodgings();
 renderSights();
 renderBookings();
