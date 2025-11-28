@@ -91,6 +91,15 @@ const sightDesc = document.getElementById('sight-desc');
 const sightImg = document.getElementById('sight-img');
 const sightCity = document.getElementById('sight-city');
 const closeSight = document.getElementById('close-sight');
+const menuToggles = document.querySelectorAll('.menu-toggle');
+menuToggles.forEach(btn => {
+  const navLinks = btn.nextElementSibling;
+  btn.addEventListener('click', () => {
+    if (navLinks && navLinks.classList.contains('nav-links')) {
+      navLinks.classList.toggle('open');
+    }
+  });
+});
 
 function renderSights() {
   if (!sightGrid) return;
