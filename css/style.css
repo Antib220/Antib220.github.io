@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #0f172a;
   --card: #111827;
   --accent: #38bdf8;
@@ -6,7 +6,7 @@
   --muted: #94a3b8;
   --radius: 14px;
   --shadow: 0 18px 40px rgba(0,0,0,0.25);
-  --hero-img-opacity: 0.5; /* állítsd, ha más áttetszőséget szeretnél */
+  --hero-img-opacity: 0.5; /* ĂˇllĂ­tsd, ha mĂˇs ĂˇttetszĹ‘sĂ©get szeretnĂ©l */
   font-family: 'Manrope', system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -46,7 +46,7 @@ img { max-width: 100%; display:block; border-radius: 12px; }
 .hero-content p { color: var(--muted); margin-bottom: 20px; }
 .hero-bg {
   position:absolute; inset:0;
-  background: url('../images/Kezdolapkepe.jpg') center/cover no-repeat;
+  background: url('../images/KezdolapkepeM.jpg') center/cover no-repeat;
   opacity: var(--hero-img-opacity);
 }
 main { padding-top: 90px; }
@@ -145,3 +145,4 @@ footer.footer { padding: 30px 6vw; color: var(--muted); text-align:center; }
   .nav-links.open { display:flex; }
   .nav-links a { width:100%; }
 }
+
