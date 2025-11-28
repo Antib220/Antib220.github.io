@@ -105,6 +105,17 @@ main { padding-top: 90px; }
 .sight-detail {
   margin-top: 18px; padding:14px; background: rgba(255,255,255,0.05);
   border-radius: var(--radius); box-shadow: var(--shadow);
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:16px;
+  align-items:start;
+}
+.sight-detail img { width:100%; height:auto; }
+.sight-copy { display:flex; flex-direction:column; gap:10px; }
+.sight-copy .muted { margin:0; }
+
+@media (max-width: 720px) {
+  .sight-detail { grid-template-columns: 1fr; }
 }
 
 footer.footer { padding: 30px 6vw; color: var(--muted); text-align:center; }

@@ -14,18 +14,18 @@ const lodgings = [
 ];
 
 const sights = [
-  { id: 'fisher', name: 'Halászbástya', city: 'Budapest', img: 'https://picsum.photos/seed/fisher/500/320', desc: 'Neoromán stílusú kilátó a Várnegyedben.' },
-  { id: 'tihany', name: 'Apátság', city: 'Tihany', img: 'https://picsum.photos/seed/tihany/500/320', desc: 'Barokk apátság, balatoni panorámával.' },
-  { id: 'pecs', name: 'Dóm', city: 'Pécs', img: 'https://picsum.photos/seed/pecs/500/320', desc: 'Négyezer éves történelmi rétegek felett álló bazilika.' },
-  { id: 'szeged', name: 'Dóm tér', city: 'Szeged', img: 'https://picsum.photos/seed/szeged/500/320', desc: 'Impozáns tér, árkádokkal és zenélő órával.' },
-  { id: 'kekes', name: 'Kékestető', city: 'Mátra', img: 'https://picsum.photos/seed/kekes/500/320', desc: 'Magyarország legmagasabb pontja, kilátóval.' },
-  { id: 'viztorony', name: 'Víztorony', city: 'Siófok', img: 'https://picsum.photos/seed/viztorony/500/320', desc: 'Ikonikus víztorony, panorámás kilátással.' },
-  { id: 'cifra', name: 'Cifrapalota', city: 'Kecskemét', img: 'https://picsum.photos/seed/cifra/500/320', desc: 'Szecessziós remekmű, díszes homlokzattal.' },
-  { id: 'gyor', name: 'Püspökvár', city: 'Győr', img: 'https://picsum.photos/seed/gyor/500/320', desc: 'Történelmi erőd és múzeum a Duna partján.' },
-  { id: 'lilla', name: 'Lillafüredi vízesés', city: 'Miskolc', img: 'https://picsum.photos/seed/lilla/500/320', desc: 'Mesés vízesés és függőkert.' },
-  { id: 'eger', name: 'Egri Vár', city: 'Eger', img: 'https://picsum.photos/seed/egervar/500/320', desc: 'Történelmi várkomplexum, panorámás bástyákkal.' },
-  { id: 'ferto', name: 'Fertő-tó', city: 'Sopron', img: 'https://picsum.photos/seed/ferto/500/320', desc: 'Természetvédelmi terület, kilátókkal és madárvilággal.' },
-  { id: 'nagyerdo', name: 'Nagyerdő', city: 'Debrecen', img: 'https://picsum.photos/seed/nagyerdo/500/320', desc: 'Pihenőpark, sétányokkal és attrakciókkal.' },
+  { id: 'fisher', name: 'Halászbástya', city: 'Budapest', img: 'https://picsum.photos/seed/fisher/500/320', desc: 'Neoromán kilátó a Várnegyedben, ahonnan a Duna és a Parlament panorámája tárul elénk. Esti kivilágításban különösen látványos, kávézók és sétányok övezik.' },
+  { id: 'tihany', name: 'Apátság', city: 'Tihany', img: 'https://picsum.photos/seed/tihany/500/320', desc: 'Barokk apátság a félsziget tetején, ikonikus balatoni panorámával. A bazilika mellett levendulás és hangulatos kis utcák várnak.' },
+  { id: 'pecs', name: 'Dóm', city: 'Pécs', img: 'https://picsum.photos/seed/pecs/500/320', desc: 'Négyezer éves történelmi rétegeket őrző bazilika, négy tornyával uralja a városképet. Belsejében freskók és kincstár is látogatható.' },
+  { id: 'szeged', name: 'Dóm tér', city: 'Szeged', img: 'https://picsum.photos/seed/szeged/500/320', desc: 'Monumentális tér árkádokkal és zenélő órával, fesztiválok és egyetemi rendezvények központja. A dóm tornyaiból körpanoráma nyílik a Tiszára.' },
+  { id: 'kekes', name: 'Kékestető', city: 'Mátra', img: 'https://picsum.photos/seed/kekes/500/320', desc: 'Magyarország legmagasabb pontja, kilátóval és sípályákkal. Tiszta időben a környező hegykoszorú teljes íve belátható.' },
+  { id: 'viztorony', name: 'Víztorony', city: 'Siófok', img: 'https://picsum.photos/seed/viztorony/500/320', desc: 'Ikonikus, felújított víztorony panorámás kilátással és kávézóval. A belváros közepén, könnyen megközelíthető sétálóutcáról.' },
+  { id: 'cifra', name: 'Cifrapalota', city: 'Kecskemét', img: 'https://picsum.photos/seed/cifra/500/320', desc: 'Szecessziós remekmű díszes homlokzattal, belül kiállításokkal. Színes mázas kerámiái és ornamentikája messziről felismerhetővé teszik.' },
+  { id: 'gyor', name: 'Püspökvár', city: 'Győr', img: 'https://picsum.photos/seed/gyor/500/320', desc: 'Történelmi erőd a Duna partján, toronnyal és múzeummal. A várfalról és a sétányról szép kilátás nyílik a folyóágakra.' },
+  { id: 'lilla', name: 'Lillafüredi vízesés', city: 'Miskolc', img: 'https://picsum.photos/seed/lilla/500/320', desc: 'Mesés vízesés a függőkert alatt, sétányokkal és barlangokkal a közelben. A Palotaszálló és a Hámori-tó együtt varázsolják teljessé a látványt.' },
+  { id: 'eger', name: 'Egri Vár', city: 'Eger', img: 'https://picsum.photos/seed/egervar/500/320', desc: 'Történelmi várkomplexum, ahol a kazamaták és bástyák bejárhatók. A falakról belátható az egész város, múzeum és kiállítások egészítik ki.' },
+  { id: 'ferto', name: 'Fertő-tó', city: 'Sopron', img: 'https://picsum.photos/seed/ferto/500/320', desc: 'Világörökségi tó nádasokkal, madármegfigyelő tornyokkal és kerékpárúttal. Nyáron vízi sportok, tavasszal és ősszel különleges madárvonulás figyelhető meg.' },
+  { id: 'nagyerdo', name: 'Nagyerdő', city: 'Debrecen', img: 'https://picsum.photos/seed/nagyerdo/500/320', desc: 'Debrecen zöld tüdeje, parkerdő sétányokkal, állatkerttel és stranddal. A modern szabadtéri színpad és a Békás-tó környéke kedvelt pihenőhely.' },
 ];
 
 const grid = document.getElementById('lodging-grid');
