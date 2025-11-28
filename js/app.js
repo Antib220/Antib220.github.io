@@ -11,19 +11,18 @@ const lodgings = [
 ];
 
 const sights = [
-  { name: 'Halászbástya', city: 'Budapest', img: 'https://picsum.photos/seed/fisher/500/320', desc: 'Neoromán stílusú kilátó a Várnegyedben.' },
-  { name: 'Apátság', city: 'Tihany', img: 'https://picsum.photos/seed/tihany/500/320', desc: 'Barokk apátság, balatoni panorámával.' },
-  { name: 'Dóm', city: 'Pécs', img: 'https://picsum.photos/seed/pecs/500/320', desc: 'Négyezer éves történelmi rétegek felett álló bazilika.' },
-  { name: 'Dóm tér', city: 'Szeged', img: 'https://picsum.photos/seed/szeged/500/320', desc: 'Impozáns tér, árkádokkal és zenélő órával.' },
-  { name: 'Kékestető', city: 'Mátra', img: 'https://picsum.photos/seed/kekes/500/320', desc: 'Magyarország legmagasabb pontja, kilátóval.' },
-  { name: 'Víztorony', city: 'Siófok', img: 'https://picsum.photos/seed/viztorony/500/320', desc: 'Ikonikus víztorony, panorámás kilátással.' },
-  { name: 'Cifrapalota', city: 'Kecskemét', img: 'https://picsum.photos/seed/cifra/500/320', desc: 'Szecessziós remekmű, díszes homlokzattal.' },
-  { name: 'Püspökvár', city: 'Győr', img: 'https://picsum.photos/seed/gyor/500/320', desc: 'Történelmi erőd és múzeum a Duna partján.' },
-  { name: 'Lillafüredi vízesés', city: 'Miskolc', img: 'https://picsum.photos/seed/lilla/500/320', desc: 'Mesés vízesés és függőkert.' },
+  { id: 'fisher', name: 'Halászbástya', city: 'Budapest', img: 'https://picsum.photos/seed/fisher/500/320', desc: 'Neoromán stílusú kilátó a Várnegyedben.' },
+  { id: 'tihany', name: 'Apátság', city: 'Tihany', img: 'https://picsum.photos/seed/tihany/500/320', desc: 'Barokk apátság, balatoni panorámával.' },
+  { id: 'pecs', name: 'Dóm', city: 'Pécs', img: 'https://picsum.photos/seed/pecs/500/320', desc: 'Négyezer éves történelmi rétegek felett álló bazilika.' },
+  { id: 'szeged', name: 'Dóm tér', city: 'Szeged', img: 'https://picsum.photos/seed/szeged/500/320', desc: 'Impozáns tér, árkádokkal és zenélő órával.' },
+  { id: 'kekes', name: 'Kékestető', city: 'Mátra', img: 'https://picsum.photos/seed/kekes/500/320', desc: 'Magyarország legmagasabb pontja, kilátóval.' },
+  { id: 'viztorony', name: 'Víztorony', city: 'Siófok', img: 'https://picsum.photos/seed/viztorony/500/320', desc: 'Ikonikus víztorony, panorámás kilátással.' },
+  { id: 'cifra', name: 'Cifrapalota', city: 'Kecskemét', img: 'https://picsum.photos/seed/cifra/500/320', desc: 'Szecessziós remekmű, díszes homlokzattal.' },
+  { id: 'gyor', name: 'Püspökvár', city: 'Győr', img: 'https://picsum.photos/seed/gyor/500/320', desc: 'Történelmi erőd és múzeum a Duna partján.' },
+  { id: 'lilla', name: 'Lillafüredi vízesés', city: 'Miskolc', img: 'https://picsum.photos/seed/lilla/500/320', desc: 'Mesés vízesés és függőkert.' },
 ];
 
 const grid = document.getElementById('lodging-grid');
-const sightGrid = document.getElementById('sights-grid');
 const detailSection = document.getElementById('reszletek');
 const detailTitle = document.getElementById('detail-title');
 const detailImg = document.getElementById('detail-img');
@@ -39,6 +38,7 @@ const closeDetail = document.getElementById('close-detail');
 let activeLodging = lodgings[0];
 
 function renderLodgings() {
+  if (!grid) return;
   grid.innerHTML = '';
   lodgings.forEach(l => {
     const card = document.createElement('article');
@@ -51,12 +51,15 @@ function renderLodgings() {
         <p class="muted">${l.desc}</p>
       </div>
     `;
-    card.addEventListener('click', () => showDetail(l));
+    card.addEventListener('click', () => {
+      window.location.href = `szallas-reszlet.html?id=${l.id}`;
+    });
     grid.appendChild(card);
   });
 }
 
 function showDetail(l) {
+  if (!detailSection) return;
   activeLodging = l;
   detailTitle.textContent = l.name;
   detailImg.src = l.img;
@@ -70,17 +73,27 @@ function showDetail(l) {
 }
 
 function calcTotal() {
+  if (!napok || !vendegek || !osszeg) return;
   const days = Math.max(1, Number(napok.value) || 1);
   const people = Math.max(1, Number(vendegek.value) || 1);
   const total = days * activeLodging.price * people;
   osszeg.textContent = total.toLocaleString();
 }
 
-napok.addEventListener('input', calcTotal);
-vendegek.addEventListener('input', calcTotal);
-closeDetail.addEventListener('click', () => detailSection.classList.add('hidden'));
+if (napok) napok.addEventListener('input', calcTotal);
+if (vendegek) vendegek.addEventListener('input', calcTotal);
+if (closeDetail && detailSection) closeDetail.addEventListener('click', () => detailSection.classList.add('hidden'));
+
+const sightGrid = document.getElementById('sights-grid');
+const sightDetail = document.getElementById('sight-detail');
+const sightTitle = document.getElementById('sight-title');
+const sightDesc = document.getElementById('sight-desc');
+const sightImg = document.getElementById('sight-img');
+const sightCity = document.getElementById('sight-city');
+const closeSight = document.getElementById('close-sight');
 
 function renderSights() {
+  if (!sightGrid) return;
   sightGrid.innerHTML = '';
   sights.forEach(s => {
     const card = document.createElement('article');
@@ -90,67 +103,71 @@ function renderSights() {
       <h3>${s.name}</h3>
       <p class="meta">${s.city}</p>
     `;
-    card.addEventListener('click', () => showSight(s));
+    card.addEventListener('click', () => {
+      window.location.href = `latnivalo-reszlet.html?id=${s.id}`;
+    });
     sightGrid.appendChild(card);
   });
 }
 
-const sightDetail = document.getElementById('sight-detail');
-const sightTitle = document.getElementById('sight-title');
-const sightDesc = document.getElementById('sight-desc');
-const closeSight = document.getElementById('close-sight');
 function showSight(s) {
+  if (!sightTitle) return;
   sightTitle.textContent = `${s.name} – ${s.city}`;
-  sightDesc.textContent = s.desc;
-  sightDetail.classList.remove('hidden');
-  sightDetail.scrollIntoView({ behavior: 'smooth' });
+  if (sightDesc) sightDesc.textContent = s.desc;
+  if (sightImg) sightImg.src = s.img;
+  if (sightCity) sightCity.textContent = s.city;
+  if (sightDetail) sightDetail.classList.remove('hidden');
+  if (sightDetail) sightDetail.scrollIntoView({ behavior: 'smooth' });
 }
-closeSight.addEventListener('click', () => sightDetail.classList.add('hidden'));
+
+if (closeSight && sightDetail) closeSight.addEventListener('click', () => sightDetail.classList.add('hidden'));
 
 const form = document.getElementById('booking-form');
 const formMsg = document.getElementById('form-msg');
 const bookingList = document.getElementById('booking-list');
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  formMsg.textContent = '';
-  const data = {
-    nev: form.nev.value.trim(),
-    email: form.email.value.trim(),
-    erkezes: form.erkezes.value,
-    ejszakak: Number(form.ejszakak.value),
-    vendegek: Number(form.vendegszam.value),
-    fizetes: form.fizetes.value,
-    megjegyzes: form.megjegyzes.value.trim(),
-    adatkezeles: form.adatkezeles.checked,
-  };
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formMsg.textContent = '';
+    const data = {
+      nev: form.nev.value.trim(),
+      email: form.email.value.trim(),
+      erkezes: form.erkezes.value,
+      ejszakak: Number(form.ejszakak.value),
+      vendegek: Number(form.vendegszam.value),
+      fizetes: form.fizetes.value,
+      megjegyzes: form.megjegyzes.value.trim(),
+      adatkezeles: form.adatkezeles.checked,
+    };
 
-  const errors = [];
-  if (!data.nev) errors.push('Név kötelező.');
-  if (!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) errors.push('Valós email kell.');
-  if (!data.erkezes) errors.push('Érkezés dátuma kötelező.');
-  if (!data.ejszakak || data.ejszakak < 1) errors.push('Legalább 1 éjszaka.');
-  if (!data.vendegek || data.vendegek < 1) errors.push('Legalább 1 vendég.');
-  if (!data.fizetes) errors.push('Válassz fizetési módot.');
-  if (!data.adatkezeles) errors.push('Fogadd el az adatkezelést.');
+    const errors = [];
+    if (!data.nev) errors.push('Név kötelező.');
+    if (!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) errors.push('Valós email kell.');
+    if (!data.erkezes) errors.push('Érkezés dátuma kötelező.');
+    if (!data.ejszakak || data.ejszakak < 1) errors.push('Legalább 1 éjszaka.');
+    if (!data.vendegek || data.vendegek < 1) errors.push('Legalább 1 vendég.');
+    if (!data.fizetes) errors.push('Válassz fizetési módot.');
+    if (!data.adatkezeles) errors.push('Fogadd el az adatkezelést.');
 
-  if (errors.length) {
-    formMsg.style.color = '#f87171';
-    formMsg.textContent = errors.join(' ');
-    return;
-  }
+    if (errors.length) {
+      formMsg.style.color = '#f87171';
+      formMsg.textContent = errors.join(' ');
+      return;
+    }
 
-  const booking = {
-    ...data,
-    id: Date.now(),
-    summary: `${data.nev} · ${data.vendegek} fő · ${data.ejszakak} éj · érk.: ${data.erkezes}`
-  };
-  saveBooking(booking);
-  form.reset();
-  formMsg.style.color = '#34d399';
-  formMsg.textContent = 'Foglalás mentve (helyben tárolva).';
-  renderBookings();
-});
+    const booking = {
+      ...data,
+      id: Date.now(),
+      summary: `${data.nev} · ${data.vendegek} fő · ${data.ejszakak} éj · érk.: ${data.erkezes}`
+    };
+    saveBooking(booking);
+    form.reset();
+    formMsg.style.color = '#34d399';
+    formMsg.textContent = 'Foglalás mentve (helyben tárolva).';
+    renderBookings();
+  });
+}
 
 function saveBooking(b) {
   const list = JSON.parse(localStorage.getItem('bookings') || '[]');
@@ -159,6 +176,7 @@ function saveBooking(b) {
 }
 
 function renderBookings() {
+  if (!bookingList) return;
   const list = JSON.parse(localStorage.getItem('bookings') || '[]');
   bookingList.innerHTML = '';
   if (!list.length) {
@@ -172,8 +190,26 @@ function renderBookings() {
   });
 }
 
-// Init
+// Betöltés részletek oldalra query param alapján
+function loadLodgingDetailFromQuery() {
+  if (!detailSection) return;
+  const params = new URLSearchParams(window.location.search);
+  const id = Number(params.get('id'));
+  const item = lodgings.find(l => l.id === id) || lodgings[0];
+  showDetail(item);
+}
+
+function loadSightDetailFromQuery() {
+  if (!sightDetail) return;
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const item = sights.find(s => s.id === id) || sights[0];
+  showSight(item);
+}
+
+// Init per oldal
 renderLodgings();
 renderSights();
 renderBookings();
-showDetail(activeLodging); // alapértelmezett részlet
+if (detailSection) loadLodgingDetailFromQuery();
+if (sightDetail) loadSightDetailFromQuery();

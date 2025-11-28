@@ -38,7 +38,7 @@ img { max-width: 100%; display:block; border-radius: 12px; }
   background: url('../images/hero-placeholder.jpg') center/cover no-repeat;
   opacity: var(--hero-img-opacity);
 }
-main { padding-top: 30px; }
+main { padding-top: 90px; }
 .section { padding: 70px 6vw; }
 .section-head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
 .section-head h2 { margin:0; }
