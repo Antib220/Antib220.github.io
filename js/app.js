@@ -1,18 +1,18 @@
 // Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
 
 const lodgings = [
-  { id: 1, name: 'Duna Residence', city: 'Budapest', beds: 4, price: 18000, img: 'https://picsum.photos/seed/duna/600/400', desc: 'Belvárosi apartman, kilátással a Dunára.' },
-  { id: 2, name: 'Fjord Lodge', city: 'Tihany', beds: 3, price: 15000, img: 'https://picsum.photos/seed/fjord/600/400', desc: 'Balatoni panoráma, saját stéggel.' },
-  { id: 3, name: 'Pannon Terrace', city: 'Pécs', beds: 5, price: 17000, img: 'https://picsum.photos/seed/pannon/600/400', desc: 'Tetőteraszos lakás a történelmi belvárosban.' },
-  { id: 4, name: 'Alföld Garden', city: 'Szeged', beds: 4, price: 14000, img: 'https://picsum.photos/seed/alfold/600/400', desc: 'Kertkapcsolatos, csendes környék.' },
-  { id: 5, name: 'Mátra Chalet', city: 'Mátrafüred', beds: 6, price: 19000, img: 'https://picsum.photos/seed/matra/600/400', desc: 'Erdőszéli faház, kandallóval.' },
-  { id: 6, name: 'Parti Studio', city: 'Siófok', beds: 2, price: 13000, img: 'https://picsum.photos/seed/part/600/400', desc: 'Vízközeli, modern stúdió.' },
-  { id: 7, name: 'Rónaság Loft', city: 'Kecskemét', beds: 3, price: 12500, img: 'https://picsum.photos/seed/loft/600/400', desc: 'Tágas loft, ipari hangulat.' },
-  { id: 8, name: 'Barokk Home', city: 'Győr', beds: 4, price: 16000, img: 'https://picsum.photos/seed/barokk/600/400', desc: 'Barokk belváros közepén.' },
-  { id: 9, name: 'Hegyi Light', city: 'Miskolc', beds: 3, price: 13500, img: 'https://picsum.photos/seed/hegy/600/400', desc: 'Lágy hegyi levegő, modern enteriőr.' },
-  { id: 10, name: 'Várpanoráma', city: 'Eger', beds: 4, price: 15500, img: 'https://picsum.photos/seed/eger/600/400', desc: 'Várközeli apartman panorámával.' },
-  { id: 11, name: 'Sopron Pines', city: 'Sopron', beds: 5, price: 16500, img: 'https://picsum.photos/seed/sopron/600/400', desc: 'Fenyves melletti villa, nagy terasszal.' },
-  { id: 12, name: 'Debrecen Park', city: 'Debrecen', beds: 4, price: 15000, img: 'https://picsum.photos/seed/debrecen/600/400', desc: 'Parkszéli lakás, villamosközelben.' },
+  { id: 1, name: 'Duna Panorama', city: 'Budapest', beds: 4, price: 18000, img: 'https://picsum.photos/seed/duna/600/400', desc: 'Belvárosi apartman, kilátással a Dunára.' },
+  { id: 2, name: 'Balaton Part', city: 'Tihany', beds: 3, price: 15000, img: 'https://picsum.photos/seed/fjord/600/400', desc: 'Balatoni panoráma, saját stéggel.' },
+  { id: 3, name: 'Pannon Terasz', city: 'Pécs', beds: 5, price: 17000, img: 'https://picsum.photos/seed/pannon/600/400', desc: 'Tetőteraszos lakás a történelmi belvárosban.' },
+  { id: 4, name: 'Szegedi Liget', city: 'Szeged', beds: 4, price: 14000, img: 'https://picsum.photos/seed/alfold/600/400', desc: 'Kertkapcsolatos, csendes környék.' },
+  { id: 5, name: 'Mátra Faház', city: 'Mátrafüred', beds: 6, price: 19000, img: 'https://picsum.photos/seed/matra/600/400', desc: 'Erdőszéli faház, kandallóval.' },
+  { id: 6, name: 'Siófoki Stúdió', city: 'Siófok', beds: 2, price: 13000, img: 'https://picsum.photos/seed/part/600/400', desc: 'Vízközeli, modern stúdió.' },
+  { id: 7, name: 'Kecskeméti Loft', city: 'Kecskemét', beds: 3, price: 12500, img: 'https://picsum.photos/seed/loft/600/400', desc: 'Tágas loft, ipari hangulat.' },
+  { id: 8, name: 'Barokk Apartman', city: 'Győr', beds: 4, price: 16000, img: 'https://picsum.photos/seed/barokk/600/400', desc: 'Barokk belváros közepén.' },
+  { id: 9, name: 'Miskolci Hegylak', city: 'Miskolc', beds: 3, price: 13500, img: 'https://picsum.photos/seed/hegy/600/400', desc: 'Lágy hegyi levegő, modern enteriőr.' },
+  { id: 10, name: 'Egri Vár Apartman', city: 'Eger', beds: 4, price: 15500, img: 'https://picsum.photos/seed/eger/600/400', desc: 'Várközeli apartman panorámával.' },
+  { id: 11, name: 'Soproni Fenyves', city: 'Sopron', beds: 5, price: 16500, img: 'https://picsum.photos/seed/sopron/600/400', desc: 'Fenyves melletti villa, nagy terasszal.' },
+  { id: 12, name: 'Debreceni Park', city: 'Debrecen', beds: 4, price: 15000, img: 'https://picsum.photos/seed/debrecen/600/400', desc: 'Parkszéli lakás, villamosközelben.' },
 ];
 
 const sights = [
