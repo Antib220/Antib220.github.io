@@ -38,7 +38,7 @@ img { max-width: 100%; display:block; border-radius: 12px; }
 .nav-links a:hover { background: rgba(255,255,255,0.08); }
 
 .hero {
-  position: relative; min-height: 80vh; display:flex; align-items:center;
+  position: relative; min-height: 100vh; display:flex; align-items:center;
   padding: 0 6vw; overflow:hidden;
 }
 .hero-content { max-width: 520px; z-index: 1; padding-top: 70px; }
@@ -47,7 +47,13 @@ img { max-width: 100%; display:block; border-radius: 12px; }
 .hero-bg {
   position:absolute; inset:0;
   background: url('../images/KezdolapkepeM.jpg') center/cover no-repeat;
+  background-attachment: fixed;
   opacity: var(--hero-img-opacity);
+  transform: scale(1.08); /* enyhe nagyítás, hogy szélső képarányoknál se villanjon ki a háttér */
+  will-change: transform;
+}
+@media (max-aspect-ratio: 4/3), (min-aspect-ratio: 21/9) {
+  .hero-bg { transform: scale(1.14); }
 }
 main { padding-top: 90px; }
 .section { padding: 70px 6vw; }
