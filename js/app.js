@@ -1,4 +1,4 @@
-// Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
+﻿// Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
 
 const lodgings = [
   { id: 1, name: 'Duna Panorama', city: 'Budapest', beds: 4, price: 18000, img: 'images/szallas1M.jpg', desc: 'Belvárosi apartman, nagy ablakokkal és gyors wifi, pároknak és családoknak.' },
@@ -11,7 +11,7 @@ const lodgings = [
   { id: 8, name: 'Barokk Apartman', city: 'Győr', beds: 4, price: 16000, img: 'images/szallas8M.jpg', desc: 'Barokk belvárosi lakás, sétatávolságra a Széchenyi térről.' },
   { id: 9, name: 'Miskolci Hegylak', city: 'Miskolc', beds: 3, price: 13500, img: 'images/szallas9M.jpg', desc: 'Hegyi levegő, modern enteriőr, a Lillafüredi kirándulások bázisa.' },
   { id: 10, name: 'Egri Vár Apartman', city: 'Eger', beds: 4, price: 15500, img: 'images/szallas10M.jpg', desc: 'Várközeli apartman borospincék és termálfürdő közelében.' },
-  { id: 11, name: 'Soproni Fenyves', city: 'Sopron', beds: 5, price: 16500, img: 'images/szallas11M.jpg', desc: 'Fenyvesre néző villa nagy terasszal, csendes utcában.' },
+  { id: 11, name: 'Soproni Apartman', city: 'Sopron', beds: 5, price: 16500, img: 'images/szallas11M.jpg', desc: 'Jó elhelyezkedéssel, csendes környezetben.' },
   { id: 12, name: 'Debreceni Park', city: 'Debrecen', beds: 4, price: 15000, img: 'images/szallas12M.jpg', desc: 'Parkszéli lakás villamosközelben, családbarát felszereltséggel.' },
 ];
 
