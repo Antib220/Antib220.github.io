@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
   <meta charset="UTF-8" />
@@ -32,11 +32,15 @@
         <a class="btn ghost" href="szallasok.html">Vissza a listához</a>
       </div>
       <div class="detail-body">
-        <img id="detail-img" alt="Szállás kép" />
+        <div class="detail-media">
+          <img id="detail-img" alt="Szállás kép" />
+          <div class="detail-copy">
+            <p id="detail-location"></p>
+            <p id="detail-capacity"></p>
+            <p id="detail-desc"></p>
+          </div>
+        </div>
         <div class="detail-info">
-          <p id="detail-location"></p>
-          <p id="detail-capacity"></p>
-          <p id="detail-desc"></p>
           <div class="price-box">
             <label for="napok">Napok száma</label>
             <input type="number" id="napok" min="1" value="3" />

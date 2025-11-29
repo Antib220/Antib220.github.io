@@ -1,4 +1,4 @@
-﻿// Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
+// Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
 
 const lodgings = [
   { id: 1, name: 'Duna Panorama', city: 'Budapest', beds: 4, price: 18000, img: 'images/szallas1M.jpg', desc: 'Belvárosi apartman, nagy ablakokkal és gyors wifi, pároknak és családoknak.' },
@@ -6,9 +6,9 @@ const lodgings = [
   { id: 3, name: 'Pannon Terasz', city: 'Pécs', beds: 5, price: 17000, img: 'images/szallas3M.jpg', desc: 'Teraszos lakás a belvárosban, kávézókkal és múzeumokkal a sarkon.' },
   { id: 4, name: 'Szegedi Liget', city: 'Szeged', beds: 4, price: 14000, img: 'images/szallas4M.jpg', desc: 'Kertkapcsolatos otthon csendes utcában, klímával és parkolóval.' },
   { id: 5, name: 'Mátra Faház', city: 'Mátrafüred', beds: 6, price: 19000, img: 'images/szallas5M.jpg', desc: 'Hegyi faház kandallóval, túraösvények és sípályák közelében.' },
-  { id: 6, name: 'Siófoki Stúdió', city: 'Siófok', beds: 2, price: 13000, img: 'images/szallas6M.jpg', desc: 'Vízközeli stúdió erkéllyel, sétatávolságra a kikötőtől és a promenádtól.' },
+  { id: 6, name: 'Siófoki Stúdió', city: 'Siófok', beds: 2, price: 13000, img: 'images/szallas6M.jpg', desc: 'Víz közeli stúdió erkéllyel, sétatávolságra a kikötőtől és a promenádtól.' },
   { id: 7, name: 'Kecskeméti Loft', city: 'Kecskemét', beds: 3, price: 12500, img: 'images/szallas7M.jpg', desc: 'Loft stílus ipari hangulattal, tágas nappalival és gyors internettel.' },
-  { id: 8, name: 'Barokk Apartman', city: 'Győr', beds: 4, price: 16000, img: 'images/szallas8M.jpg', desc: 'Barokk belvárosi lakás, sétatávolságra a Széchenyi tértől.' },
+  { id: 8, name: 'Barokk Apartman', city: 'Győr', beds: 4, price: 16000, img: 'images/szallas8M.jpg', desc: 'Barokk belvárosi lakás, sétatávolságra a Széchenyi térről.' },
   { id: 9, name: 'Miskolci Hegylak', city: 'Miskolc', beds: 3, price: 13500, img: 'images/szallas9M.jpg', desc: 'Hegyi levegő, modern enteriőr, a Lillafüredi kirándulások bázisa.' },
   { id: 10, name: 'Egri Vár Apartman', city: 'Eger', beds: 4, price: 15500, img: 'images/szallas10M.jpg', desc: 'Várközeli apartman borospincék és termálfürdő közelében.' },
   { id: 11, name: 'Soproni Fenyves', city: 'Sopron', beds: 5, price: 16500, img: 'images/szallas11M.jpg', desc: 'Fenyvesre néző villa nagy terasszal, csendes utcában.' },
@@ -16,18 +16,102 @@ const lodgings = [
 ];
 
 const sights = [
-  { id: 'fisher', name: 'Halászbástya', city: 'Budapest', img: 'images/latnivalo1M.jpg', desc: 'Neoromán kilátó a Várnegyedben, ahonnan a Duna és a Parlament panorámája tárul elénk. Esti kivilágításban különösen látványos, kávézók és sétányok övezik.' },
-  { id: 'tihany', name: 'Apátság', city: 'Tihany', img: 'images/latnivalo2M.jpg', desc: 'Barokk apátság a félsziget tetején, ikonikus balatoni panorámával. A bazilika mellett levendulás és hangulatos kis utcák várnak.' },
-  { id: 'pecs', name: 'Dóm', city: 'Pécs', img: 'images/latnivalo3M.jpg', desc: 'Négyezer éves történelmi rétegeket őrző bazilika, négy tornyával uralja a városképet. Belsejében freskók és kincstár is látogatható.' },
-  { id: 'szeged', name: 'Dóm tér', city: 'Szeged', img: 'images/latnivalo4M.jpg', desc: 'Monumentális tér árkádokkal és zenélő órával, fesztiválok és egyetemi rendezvények központja. A dóm tornyaiból körpanoráma nyílik a Tiszára.' },
-  { id: 'kekes', name: 'Kékestető', city: 'Mátra', img: 'images/latnivalo5M.jpg', desc: 'Magyarország legmagasabb pontja, kilátóval és sípályákkal. Tiszta időben a környező hegykoszorú teljes íve belátható.' },
-  { id: 'viztorony', name: 'Víztorony', city: 'Siófok', img: 'images/latnivalo6M.jpg', desc: 'Ikonikus, felújított víztorony panorámás kilátással és kávézóval. A belváros közepén, könnyen megközelíthető sétálóutcáról.' },
-  { id: 'cifra', name: 'Cifrapalota', city: 'Kecskemét', img: 'images/latnivalo7M.jpg', desc: 'Szecessziós remekmű díszes homlokzattal, belül kiállításokkal. Színes mázas kerámiái és ornamentikája messziről felismerhetővé teszik.' },
-  { id: 'gyor', name: 'Püspökvár', city: 'Győr', img: 'images/latnivalo8M.jpg', desc: 'Történelmi erőd a Duna partján, toronnyal és múzeummal. A várfalról és a sétányról szép kilátás nyílik a folyóágakra.' },
-  { id: 'lilla', name: 'Lillafüredi vízesés', city: 'Miskolc', img: 'images/latnivalo9M.jpg', desc: 'Mesés vízesés a függőkert alatt, sétányokkal és barlangokkal a közelben. A Palotaszálló és a Hámori-tó együtt varázsolják teljessé a látványt.' },
-  { id: 'eger', name: 'Egri Vár', city: 'Eger', img: 'images/latnivalo10M.jpg', desc: 'Történelmi várkomplexum, ahol a kazamaták és bástyák bejárhatók. A falakról belátható az egész város, múzeum és kiállítások egészítik ki.' },
-  { id: 'ferto', name: 'Fertő-tó', city: 'Sopron', img: 'images/latnivalo11M.jpg', desc: 'Világörökségi tó nádasokkal, madármegfigyelő tornyokkal és kerékpárúttal. Nyáron vízi sportok, tavasszal és ősszel különleges madárvonulás figyelhető meg.' },
-  { id: 'nagyerdo', name: 'Nagyerdő', city: 'Debrecen', img: 'images/latnivalo12M.jpg', desc: 'Debrecen zöld tüdeje, parkerdő sétányokkal, állatkerttel és stranddal. A modern szabadtéri színpad és a Békás-tó környéke kedvelt pihenőhely.' },
+  {
+    id: 'fisher',
+    name: 'Halászbástya',
+    city: 'Budapest',
+    img: 'images/latnivalo1M.jpg',
+    desc: 'Neoromán kilátó a Várnegyedben, ahonnan a Duna és a Parlament panorámája tárul elénk. Esti kivilágításban különösen látványos, a lépcsők és teraszok között fotópontok sorakoznak. A közeli macskaköves utcák miatt érdemes ráérős, 20–30 perces sétát beiktatni.',
+    tip: 'Naplemente előtt fél órával érkezz, így látod nappal és a fénygyújtás utáni ragyogást is. A teraszok szabadon látogathatók.',
+  },
+  {
+    id: 'tihany',
+    name: 'Apátság',
+    city: 'Tihany',
+    img: 'images/latnivalo2M.jpg',
+    desc: 'Barokk apátság a félsziget tetején, ikonikus balatoni panorámával. A templom csendes, hűvös belső tere jól esik a nyári melegben, a domboldalon levendulás és kis utcák vezetnek lefelé. A kilátóteraszról szinte az egész tó ívét látni.',
+    tip: 'A délelőtti órákban kevesebb a busz, ilyenkor a parkolók is kevésbé telnek meg. Levendulaszezonban hagyj időt fotózni és kóstolni.',
+  },
+  {
+    id: 'pecs',
+    name: 'Dóm',
+    city: 'Pécs',
+    img: 'images/latnivalo3M.jpg',
+    desc: 'Ezeréves bazilika, négy tornyával uralja a városképet. A katedrális belsejében színes freskók és kincstár vár, az altemplom hűvösében római kövek rejtőznek. A környező tér tágas, így könnyű megállni és ránézni messziről is.',
+    tip: 'Ha felmész a toronyba, számolj lépcsőkkel, de a kilátás cserébe 360°. A belépőhöz legyen nálad egy kevés készpénz.',
+  },
+  {
+    id: 'szeged',
+    name: 'Dóm tér',
+    city: 'Szeged',
+    img: 'images/latnivalo4M.jpg',
+    desc: 'Monumentális tér árkádokkal, zenélő órával és fesztiválokkal. A hatalmas felület miatt mindig van hely leülni, a Tisza-part pár perc séta. A dóm vörös téglái és a víz közelsége miatt fotózni is hálás hely.',
+    tip: 'Nyáron estefelé a legkellemesebb, a kőburkolat ilyenkor kevésbé forró. Koncertek idején érkezz korán ülőhelyért.',
+  },
+  {
+    id: 'kekes',
+    name: 'Kékestető',
+    city: 'Mátra',
+    img: 'images/latnivalo5M.jpg',
+    desc: 'Magyarország legmagasabb pontja, kilátóval és sípályákkal. Tiszta időben messze ellátni, télen havas táj, nyáron hűvös erdei ösvények várnak. A tetőn büfék és padok segítenek pihenni.',
+    tip: 'Réteges öltözék jól jön: fent 4–6 fokkal hűvösebb. A parkolótól rövid kaptató vezet a csúcsig, de jól járható.',
+  },
+  {
+    id: 'viztorony',
+    name: 'Víztorony',
+    city: 'Siófok',
+    img: 'images/latnivalo6M.jpg',
+    desc: 'Ikonikus, felújított víztorony panorámás kilátással és kávézóval. Az üveglifttel gyorsan fent vagy, fentről a parti sáv és a kikötő is jól látszik. A belváros közepén áll, így könnyű beiktatni egy balatoni napba.',
+    tip: 'Hétköznap délelőtt a legkisebb a sor. A kilátó szintje zárt, így szeles időben is kényelmes program.',
+  },
+  {
+    id: 'cifra',
+    name: 'Cifrapalota',
+    city: 'Kecskemét',
+    img: 'images/latnivalo7M.jpg',
+    desc: 'Szecessziós remekmű díszes homlokzattal, belül kiállításokkal. A színes mázas kerámiák és hullámzó formák miatt minden oldalról más arcát mutatja. A belvárosban sétálva hamar ideérsz a főtérről.',
+    tip: 'Érdemes körbejárni az épületet fotóval, majd bemenni a múzeumba. Hétvégén délelőtt csendesebb.',
+  },
+  {
+    id: 'gyor',
+    name: 'Püspökvár',
+    city: 'Győr',
+    img: 'images/latnivalo8M.jpg',
+    desc: 'Történelmi erőd a Duna partján, toronnyal és múzeummal. A várfalról és a sétányról szép kilátás nyílik a folyóágakra, a belső udvar árnyas. A környéken kávézók és vízparti padok vannak.',
+    tip: 'Naplemente előtt jó itt megállni, a víz felett narancs fény csillan. A torony lépcsői szűkek, kényelmes cipő ajánlott.',
+  },
+  {
+    id: 'lilla',
+    name: 'Lillafüredi vízesés',
+    city: 'Miskolc',
+    img: 'images/latnivalo9M.jpg',
+    desc: 'Mesés vízesés a függőkert alatt, sétautakkal és barlangokkal a közelben. A Palotaszálló és a Hámori-tó együtt adják a látványt, a vízpermet nyáron hűsít. Rövid, de látványos kiruccanás családdal is.',
+    tip: 'Kora délelőtt vagy késő délután kevésbé zsúfolt. A vízesés alá vigyél csúszásmentes cipőt.',
+  },
+  {
+    id: 'eger',
+    name: 'Egri Vár',
+    city: 'Eger',
+    img: 'images/latnivalo10M.jpg',
+    desc: 'Történelmi várkomplexum, bástyákkal és kazamatákkal. A falakról belátható az egész város, a kiállítások segítenek megérteni a török kori ostromot. Nagy terület, így érdemes kényelmes cipőben jönni.',
+    tip: 'Délutánra a kőfalak átmelegszenek, árnyék kevés, ezért kalap és víz jól jön. A felső részekhez kisebb emelkedők vezetnek.',
+  },
+  {
+    id: 'ferto',
+    name: 'Fertő-tó',
+    city: 'Sopron',
+    img: 'images/latnivalo11M.jpg',
+    desc: 'Világörökségi tó nádasokkal, madármegfigyelő tornyokkal és kerékpárúttal. Tavasztól őszig más arcát mutatja, a határmenti falvakból több kilátópont is elérhető. Nyáron vízi sportok, ősszel madárvonulás teszi izgalmassá.',
+    tip: 'Bringával a legegyszerűbb körbejárni; a szél miatt szélálló felső jól jön. Figyelj a naplementére, nagyon szép fényt kap a víz.',
+  },
+  {
+    id: 'nagyerdo',
+    name: 'Nagyerdő',
+    city: 'Debrecen',
+    img: 'images/latnivalo12M.jpg',
+    desc: 'Debrecen zöld tüdeje, parkerdő sétányokkal, állatkerttel és stranddal. A modern szabadtéri színpad és a Békás-tó környéke sok árnyékot ad, így nyári melegben is jól esik itt lenni. Hosszabb sétához és családi programhoz is jó választás.',
+    tip: 'Korai órákban a legnyugodtabb, délután a játszóterek telnek meg. A tó körül kávézók és padok várnak.',
+  },
 ];
 
 // DOM elemek
@@ -52,6 +136,7 @@ const sightTitle = document.getElementById('sight-title');
 const sightDesc = document.getElementById('sight-desc');
 const sightImg = document.getElementById('sight-img');
 const sightCity = document.getElementById('sight-city');
+const sightTip = document.getElementById('sight-tip');
 const closeSight = document.getElementById('close-sight');
 
 const form = document.getElementById('booking-form');
@@ -141,8 +226,9 @@ function renderSights() {
 
 function showSight(s) {
   if (!sightTitle) return;
-  sightTitle.textContent = `${s.name} – ${s.city}`;
+  sightTitle.textContent = `${s.name} - ${s.city}`;
   if (sightDesc) sightDesc.textContent = s.desc;
+  if (sightTip) sightTip.textContent = s.tip || '';
   if (sightImg) sightImg.src = s.img;
   if (sightCity) sightCity.textContent = s.city;
   if (sightDetail) sightDetail.classList.remove('hidden');
@@ -156,7 +242,7 @@ function populateDestinationSelect() {
   lodgings.forEach(l => {
     const opt = document.createElement('option');
     opt.value = String(l.id);
-    opt.textContent = `${l.name} – ${l.city}`;
+    opt.textContent = `${l.name} - ${l.city}`;
     celSelect.appendChild(opt);
   });
   const params = new URLSearchParams(window.location.search);

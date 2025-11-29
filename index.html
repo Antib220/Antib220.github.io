@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Saját Név" />
-  <meta name="description" content="Szállásfoglaló kezdőoldal – gyors navigáció a szállásokhoz, foglaláshoz és látnivalókhoz." />
+  <meta name="description" content="Szállásfoglaló kezdőoldal - gyors navigáció a szállásokhoz, foglaláshoz és látnivalókhoz." />
   <title>SzállásGo | Kezdőlap</title>
   <link rel="icon" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="hero" id="kezdolap">
+  <div class="hero" id="kezdolap">
     <nav class="top-nav">
       <a href="index.html" class="brand">Szállás<span>Go</span></a>
       <button class="menu-toggle" aria-label="Menü megnyitása">☰ Menü</button>
@@ -30,35 +30,10 @@
       <p>Válogatott helyek, rugalmas árkalkuláció, gyors foglalás.</p>
       <a class="btn primary" href="szallasok.html">Ugrás a szállásokra</a>
     </div>
-    <div class="hero-bg"><!-- Ide jön majd a háttérkép; ~50% átlátszóság a CSS-ben --></div>
-  </header>
-
-  <main>
-    <section class="section">
-      <div class="section-head">
-        <h2>Miért a SzállásGo?</h2>
-      </div>
-      <div class="card-grid">
-        <article class="card">
-          <h3>Reszponzív élmény</h3>
-          <p class="muted">Minden képernyőn kényelmesen használható.</p>
-        </article>
-        <article class="card">
-          <h3>Átlátható árak</h3>
-          <p class="muted">Azonnali kalkuláció vendég és éjszaka alapján.</p>
-        </article>
-        <article class="card">
-          <h3>Gyors foglalás</h3>
-          <p class="muted">Egyszerű űrlap, helyi mentéssel a böngészőben.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
     <p>© 2025 SzállásGo - Készítette: Balogh Antal Bálint</p>
-  </footer>
-
+    <div class="hero-bg"></div>
+  </div>
+  
   <script src="js/app.js"></script>
 </body>
 </html>

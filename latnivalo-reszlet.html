@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Saját Név" />
-  <meta name="description" content="Látnivaló részletei – városi nevezetességek bemutatása." />
+  <meta name="description" content="Látnivaló részletei - városi nevezetességek bemutatása." />
   <title>SzállásGo | Látnivaló</title>
   <link rel="icon" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,14 +28,24 @@
   <main>
     <section class="section">
       <div class="section-head">
-        <h2 id="sight-title">Látnivaló</h2>
+        <div>
+          <span class="pill">Ikonikus helyszín</span>
+          <h2 id="sight-title">Látnivaló</h2>
+          <p class="muted">Részletes leírás és tipp, hogy az 5–6 soros szöveg szépen törjön.</p>
+        </div>
         <a class="btn ghost" href="latnivalok.html">Vissza a listához</a>
       </div>
       <div id="sight-detail" class="sight-detail">
         <img id="sight-img" alt="Látnivaló kép" />
         <div class="sight-copy">
           <p class="muted" id="sight-city"></p>
-          <p id="sight-desc"></p>
+          <div class="sight-text">
+            <p class="body-lg" id="sight-desc"></p>
+            <div class="sight-highlight">
+              <h3>Miért jó program?</h3>
+              <p id="sight-tip"></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
