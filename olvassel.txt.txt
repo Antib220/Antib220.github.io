@@ -1,0 +1,3 @@
+Balogh Antal Bálint
+Weboldal Címe:
+A weboldal egy szállás foglaló oldal, különböző városok látnivalóit is meg lehet nézni a szállás foglalás mellett.
