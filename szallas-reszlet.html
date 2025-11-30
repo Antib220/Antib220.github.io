@@ -29,16 +29,16 @@
   <main>
     <section id="reszletek" class="section details">
       <div class="section-head">
-        <h2 id="detail-title">Szállás részletei</h2>
+        <h2 id="reszlet-cim">Szállás részletei</h2>
         <a class="btn ghost" href="szallasok.html">Vissza a listához</a>
       </div>
       <div class="detail-body">
         <div class="detail-media">
-          <img id="detail-img" alt="Szállás kép" />
+          <img id="reszlet-kep" alt="Szállás kép" />
           <div class="detail-copy">
-            <p id="detail-location"></p>
-            <p id="detail-capacity"></p>
-            <p id="detail-desc"></p>
+            <p id="reszlet-hely"></p>
+            <p id="reszlet-ferohely"></p>
+            <p id="reszlet-leiras"></p>
           </div>
         </div>
         <div class="detail-info">
@@ -49,7 +49,8 @@
             <input type="number" id="vendegek" min="1" value="2" />
             <p class="muted">Alapár/éj: <span id="alapar"></span> Ft</p>
             <p class="total">Összesen: <span id="osszeg"></span> Ft</p>
-            <a class="btn primary" id="detail-book-btn" href="foglalas.html">Foglalás</a>
+            <a class="btn primary" id="reszlet-foglalas" href="foglalas.html">Foglalás</a>
+            <button type="button" class="btn ghost" id="reszlet-bezar">Bezár</button>
           </div>
         </div>
       </div>
