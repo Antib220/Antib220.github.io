@@ -151,6 +151,10 @@ main { padding-top: 90px; }
   padding:10px; border-radius: 10px; border:1px solid rgba(255,255,255,0.1);
   background: rgba(255,255,255,0.02); color: var(--text);
 }
+.field select option {
+  color: #0b1021;
+  background: #f8fafc;
+}
 .checkbox { flex-direction: row; align-items: center; gap:10px; }
 .form-note { color: var(--muted); margin:8px 0 0; }
 .form-msg { margin-top: 10px; font-weight:600; }
@@ -199,7 +203,23 @@ main { padding-top: 90px; }
 footer.footer { padding: 30px 6vw; color: var(--muted); text-align:center; }
 @media (max-width: 640px) {
   .top-nav { padding: 12px 4vw; }
-  .hero { min-height: 70vh; padding-top: 70px; }
+  .hero {
+    min-height: 100vh;
+    padding: 88px 6vw 34px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between; /* footer lent marad */
+    gap: 14px;
+  }
+  .hero-bg {
+    background-attachment: scroll; /* mobile fix: keruli a fixed bugokat */
+    transform: scale(1.12);
+  }
+  .hero-footer {
+    position: relative;
+    left: 0; right: 0; bottom: 0;
+    margin-top: 8px;
+  }
 }
 @media (max-width: 860px) {
   .top-nav { align-items:center; flex-wrap:wrap; gap:10px; }

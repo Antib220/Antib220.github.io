@@ -1,3 +1,12 @@
-Balogh Antal Bálint
-Weboldal Címe:
-A weboldal egy szállás foglaló oldal, különböző városok látnivalóit is meg lehet nézni a szállás foglalás mellett.
+﻿Balogh Antal Bálint
+Weboldal címe: SzállásGo
+Weboldal URL: (GitHub Pages link ide írd be)
+
+Téma: Magyarországi szálláskereső és foglaló oldal, kártyás listákkal és részletes nézettel. Tartalmaz látnivaló-gyűjteményt is, hogy az utazást programokkal lehessen összekötni.
+
+Saját JavaScript: js/app.js – dinamikus kártyagenerálás (szállások, látnivalók), árkalkulátor (nap × vendég), űrlap-validáció 7+ mezőre, localStorage alapú foglalás mentése/listázása, URL-paraméteres részletbetöltés, hamburger menü nyit/zár.
+
+Használt font: Manrope (Google Fonts, linkelve minden oldalon).
+Külső könyvtárak: nincs.
+
+Külső források: (ha bemásoltál bármit, itt sorold fel; ha nem, írd: nincs)
