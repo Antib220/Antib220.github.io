@@ -1,5 +1,4 @@
-﻿// Tartalom: szállások, látnivalók, kártyák, részletek, űrlap, hamburger, localStorage
-
+﻿//Adatforrások: kártyák és részletek tartalma
 const szallasok = [
   { id: 1, nev: 'Duna Panorama', varos: 'Budapest', ferohely: 4, ar: 18000, kep: 'images/szallas1M.jpg', leiras: 'Belvárosi apartman nagy ablakokkal és gyors wifivel, pároknak és családoknak.' },
   { id: 2, nev: 'Balaton Part', varos: 'Tihany', ferohely: 3, ar: 15000, kep: 'images/szallas2M.jpg', leiras: 'Stéges balatoni apartman naplementés kilátással, strand pár percre.' },
@@ -114,7 +113,7 @@ const latnivalok = [
   },
 ];
 
-// DOM elemek
+//DOM elemek cache-elése: későbbi gyors eléréshez
 const szallasRacs = document.getElementById('szallas-racs');
 const reszletSzekcio = document.getElementById('reszletek');
 const reszletCim = document.getElementById('reszlet-cim');
@@ -141,7 +140,7 @@ const foglalasUrlap = document.getElementById('foglalas-urlap');
 const urlapUzenet = document.getElementById('urlap-uzenet');
 const foglalasLista = document.getElementById('foglalas-lista');
 
-// Hamburger menü
+// --- Hamburger menü: nav nyit/zár mobilon ---
 const menuKapcsolok = document.querySelectorAll('.menu-toggle');
 menuKapcsolok.forEach(gomb => {
   const navigaciosLinkek = gomb.nextElementSibling;
@@ -154,6 +153,7 @@ menuKapcsolok.forEach(gomb => {
 
 let aktivSzallas = szallasok[0];
 
+// --- Szállás kártyák kirajzolása listanézetben ---
 function megjelenitSzallasok() {
   if (!szallasRacs) return;
   szallasRacs.innerHTML = '';
@@ -175,6 +175,7 @@ function megjelenitSzallasok() {
   });
 }
 
+// --- Szállás részletek kitöltése és görgetés a blokkra ---
 function megjelenitReszlet(szallas) {
   if (!reszletSzekcio) return;
   aktivSzallas = szallas;
@@ -192,6 +193,7 @@ function megjelenitReszlet(szallas) {
   reszletSzekcio.scrollIntoView({ behavior: 'smooth' });
 }
 
+// --- Ár kalkuláció: napok × ár × vendégek ---
 function osszegSzamol() {
   if (!napokMezo || !vendegekMezo || !osszegElem) return;
   const napokSzama = Math.max(1, Number(napokMezo.value) || 1);
@@ -203,6 +205,7 @@ function osszegSzamol() {
 if (napokMezo) napokMezo.addEventListener('input', osszegSzamol);
 if (vendegekMezo) vendegekMezo.addEventListener('input', osszegSzamol);
 
+// --- Látnivaló kártyák kirajzolása listanézetben ---
 function megjelenitLatnivalok() {
   if (!latnivaloRacs) return;
   latnivaloRacs.innerHTML = '';
@@ -221,6 +224,7 @@ function megjelenitLatnivalok() {
   });
 }
 
+// --- Látnivaló részletek kitöltése és görgetés ---
 function megjelenitLatnivalo(latnivalo) {
   if (!latnivaloCim) return;
   latnivaloCim.textContent = `${latnivalo.nev} - ${latnivalo.varos}`;
@@ -232,6 +236,7 @@ function megjelenitLatnivalo(latnivalo) {
   if (latnivaloReszletSzekcio) latnivaloReszletSzekcio.scrollIntoView({ behavior: 'smooth' });
 }
 
+// --- Foglalási cél select feltöltése + URL paraméter előválasztás ---
 function toltiCelValaszto() {
   if (!celValaszto) return;
   szallasok.forEach(szallas => {
@@ -248,6 +253,7 @@ function toltiCelValaszto() {
 }
 
 if (foglalasUrlap) {
+  // --- Űrlapkezelés: validálás + mentés localStorage-ba ---
   toltiCelValaszto();
   foglalasUrlap.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -297,12 +303,14 @@ if (foglalasUrlap) {
   });
 }
 
+// --- LocalStorage mentés foglalásokhoz ---
 function foglalastMent(foglalas) {
   const lista = JSON.parse(localStorage.getItem('bookings') || '[]');
   lista.push(foglalas);
   localStorage.setItem('bookings', JSON.stringify(lista));
 }
 
+// --- LocalStorage-ból foglalások listázása (régi summary mezőt is kezeli) ---
 function megjelenitFoglalasok() {
   if (!foglalasLista) return;
   const lista = JSON.parse(localStorage.getItem('bookings') || '[]');
@@ -319,6 +327,7 @@ function megjelenitFoglalasok() {
   });
 }
 
+// --- Részletoldalak adatbetöltése URL paraméterből ---
 function betoltSzallasReszletUrlbol() {
   if (!reszletSzekcio) return;
   const parameterek = new URLSearchParams(window.location.search);
@@ -335,6 +344,7 @@ function betoltLatnivaloReszletUrlbol() {
   megjelenitLatnivalo(talalat);
 }
 
+// --- Inicializálások: listák + részletek (ha van id paraméter) ---
 megjelenitSzallasok();
 megjelenitLatnivalok();
 megjelenitFoglalasok();
